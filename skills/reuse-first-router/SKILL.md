@@ -34,6 +34,9 @@ These repositories are reference/candidate sources. Do not load them wholesale i
 
 Haikei is a special case: `haikei.app` is useful as a web-first SVG/background generator reference, but there is no verified official upstream GitHub repository in this toolkit. Treat it as a remote/web option and do not assume unrelated `haikei` repositories are official.
 
+## Selective engineering references
+For unresolved domain terminology, recurring agent failures, agent-instruction design, shallow-module friction, or large decision graphs, consult `docs/integrations/matt-pocock-skills.md` on demand. It registers pinned `mattpocock/skills` references and local compatibility constraints; use the existing workflow owner and do not install or execute upstream skills automatically.
+
 ## Public API discovery policy
 For public API discovery, use `public-apis/public-apis` as an index before building a custom integration, scraping a website, or reverse-engineering a private endpoint.
 
