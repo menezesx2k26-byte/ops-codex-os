@@ -102,6 +102,8 @@ Se nenhuma das 42 resolver materialmente a tarefa, o router pode consultar o res
 
 #### Coordenação automática
 
+Para reconstrução fiel de uma imagem aprovada, o Frontend Director resolve obrigatoriamente o repositório integral [Ixe1/ui-from-image](https://github.com/Ixe1/ui-from-image), fixado no commit `87ebe2e9b99ae22ae76deaa2a20aae66b43adb63`, através de `skills/frontend-director/scripts/resolve-ui-from-image.ps1`. O checkout fica no vendor local, sob demanda, sem republicar código ou exemplos de terceiros. A aprovação exige screenshots reais e execução do comparador upstream com evidências; o Director mantém os gates funcionais e de acessibilidade.
+
 As 42 skills não precisam mais ser coordenadas manualmente pelo usuário: o `frontend-director` escolhe `Lead`, `Support` e `Review` conforme a necessidade e mantém o `reuse-first-router` como infraestrutura subordinada de descoberta.
 
 
