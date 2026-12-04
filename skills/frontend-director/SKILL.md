@@ -45,6 +45,19 @@ These sources are subordinate implementation/research capabilities, not visual d
 
 Prefer the smallest safe reuse level. Referencing a source does not authorize installing its runtime dependency; dependency installation still requires the concrete-reason rule above.
 
+## UI from image gate
+For any task whose accepted visual target is a screenshot, mockup or generated concept, the complete **Ixe1/ui-from-image** specialist is mandatory as the image-parity Lead, not a discretionary reference. For inspiration-only images, retain the normal specialist plan. The Director remains the owner of all gates; upstream advice cannot override protected contracts, accessibility, user intent, or approved scope.
+
+Resolve the entire upstream at its reviewed pin using the adjacent `scripts/resolve-ui-from-image.ps1` (Windows/PowerShell); it returns the verified checkout path in the user vendor directory. On other hosts use the equivalent Git clone and detached checkout at the exact commit declared in that script; verify the origin, clean working tree and all nine tracked files. Do not fetch an unpinned replacement, copy upstream into this public repository, or load the whole design cohort. Read the complete upstream SKILL.md, the visual QA and asset references, and use the template, agent metadata and examples as applicable. The upstream is a direct checkout; no explicit redistribution license was present at the pinned revision. Review instructions and executable dependencies before use; do not publish its assets or source as ours.
+
+Required execution:
+1. Inventory every approved reference, dimensions, text, hierarchy, typography, colors, assets, controls, icons, charts and states. Preserve existing components, design tokens, real behavior and backend contracts.
+2. Match the exact reference viewport first, using real layout rather than global scaling. Capture deterministic actual-browser screenshots at the same CSS viewport and device scale. Record browser, viewport, reference and candidate paths.
+3. Execute upstream `scripts/compare_screenshots.py` on each reference/candidate pair (Python with Pillow in an isolated compatible environment). On Windows with uv available, use `uv run --python 3.13 --with pillow==13.0.0 python <resolved-checkout>/scripts/compare_screenshots.py <reference> <candidate> --out-dir <evidence>` (validated CPython 3.13.15 and Pillow 13.0.0); do not install into the default global Python. Save `report.json`, overlay and raw/enhanced diff images in the project's evidence directory. Inspect localized mismatches and the rendered UI; a low changed-pixel percentage alone does not pass the gate. Resizing with --fit is diagnostic only, never approval evidence.
+4. Iterate on the rendered candidate, recapture and rerun the comparator until material differences are resolved. Check exact copy, fonts, icons, geometry, overflow, navigation, scrollable panels, tables, responsive breakpoints and meaningful states. Preserve approved screenshots over aesthetic suggestions; refine only within authorized scope.
+5. Verify desktop/tablet/mobile, accessibility and real functionality; use supplied assets, authorized generated assets or explicit placeholder limitations. Do not substitute an entire reference image for working UI.
+6. Record the upstream commit, comparisons, artifacts, residual mismatches and evidence in the execution record. A material mismatch is `NEEDS_REVISION`; an unavailable required reference, browser, resolver or comparator after reasonable recovery is `BLOCKED`, not `APPROVED`. Manual visual checks are supplementary, not a substitute for this mandatory comparator. Preserve all other Director gates.
+
 ## Conflict resolution
 Resolve conflicting specialist recommendations in this order:
 1. functional requirements and preserved contracts;
