@@ -1,0 +1,46 @@
+name: Frontend Director
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/frontend-director.yml
+      - docs/integrations/menezes-design-os.md
+      - skills/frontend-director/**
+      - skills/frontend-quality-reviewer/**
+      - tests/test_frontend_director*.py
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/frontend-director.yml
+      - docs/integrations/menezes-design-os.md
+      - skills/frontend-director/**
+      - skills/frontend-quality-reviewer/**
+      - tests/test_frontend_director*.py
+
+permissions:
+  contents: read
+
+jobs:
+  python-contracts:
+    name: Python contracts at event head
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.EXPECTED_SHA }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify checkout
+        run: |
+          actual_sha="$(git rev-parse HEAD)"
+          printf 'Verified checkout candidate %s\n' "$actual_sha"
+          test "$actual_sha" = "$EXPECTED_SHA"
+      - name: Run Python contracts
+        run: python -m unittest discover -s tests -v
