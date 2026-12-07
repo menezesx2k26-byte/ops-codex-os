@@ -94,6 +94,52 @@ class FrontendDirectorTests(unittest.TestCase):
             with self.subTest(marker=marker):
                 self.assertIn(marker, lowered)
 
+    def test_source_admission_requires_provenance(self):
+        admission = DIRECTOR.partition("## Source admission")[2].partition("## ")[0]
+        record = DIRECTOR.partition("## Execution record")[2].partition("## ")[0]
+        for marker in (
+            "`url`",
+            "`pin`",
+            "`license_decision`",
+            "`reason`",
+            "`mode`",
+            "`reference`",
+            "`approved_reuse`",
+            "exclude the source",
+        ):
+            with self.subTest(marker=marker):
+                self.assertIn(marker, admission)
+        self.assertIn("`source_evidence[]`", record)
+
+    def test_source_admission_defines_restrictions_and_fallbacks(self):
+        admission = DIRECTOR.partition("## Source admission")[2].partition("## ")[0]
+        for marker in (
+            "existing design",
+            "skip Hallmark without explicit opt-in",
+            "inaccessible or untrusted MCP",
+            "safe existing local references",
+            "mandatory input",
+            "`BLOCKED`",
+            "archived source",
+            "methodology reference only",
+        ):
+            with self.subTest(marker=marker):
+                self.assertIn(marker, admission)
+
+    def test_specialist_plan_deduplicates_and_requires_independent_review(self):
+        orchestration = DIRECTOR.partition("## Specialist orchestration")[2].partition(
+            "## "
+        )[0]
+        for marker in (
+            "canonical upstream identity",
+            "one Lead",
+            "zero to two Supports",
+            "independent Review",
+            "stable candidate",
+        ):
+            with self.subTest(marker=marker):
+                self.assertIn(marker, orchestration)
+
     def test_director_resolves_specialist_conflicts(self):
         lowered = DIRECTOR.lower()
         ordered = (
