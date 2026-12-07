@@ -5,6 +5,11 @@ on:
     branches: [main]
     paths:
       - .github/workflows/frontend-director.yml
+      - AGENTS.md
+      - README.md
+      - package.json
+      - scripts/install-frontend-director.mjs
+      - tests/frontend-installer.test.js
       - docs/integrations/menezes-design-os.md
       - skills/frontend-director/**
       - skills/frontend-quality-reviewer/**
@@ -13,6 +18,11 @@ on:
     branches: [main]
     paths:
       - .github/workflows/frontend-director.yml
+      - AGENTS.md
+      - README.md
+      - package.json
+      - scripts/install-frontend-director.mjs
+      - tests/frontend-installer.test.js
       - docs/integrations/menezes-design-os.md
       - skills/frontend-director/**
       - skills/frontend-quality-reviewer/**
@@ -44,3 +54,8 @@ jobs:
           test "$actual_sha" = "$EXPECTED_SHA"
       - name: Run Python contracts
         run: python -m unittest discover -s tests -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test the focused installer
+        run: node --test tests/frontend-installer.test.js

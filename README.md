@@ -46,6 +46,20 @@ A continuidade segue o princípio de que **contexto do modelo não é histórico
 
 ## Instalação
 
+### Frontend Director
+
+Em um checkout deste repositório, use Node.js 22 ou superior com npm. O comando funciona em Windows, macOS e Linux.
+
+```sh
+npm run install:frontend
+```
+
+O comando copia `frontend-director`, `frontend-quality-reviewer` e `reuse-first-router` para `~/.agents/skills`. Use `npm run install:frontend -- .agents/skills` para limitar a instalação ao projeto correspondente ao diretório atual. Para instalar em outro projeto, passe o caminho completo para o diretório `.agents/skills` dele. Instalações idênticas são reutilizadas e skills com conteúdo diferente são preservadas. O comando funciona sem `npm install` e sem configuração de serviços.
+
+Abra uma nova sessão do Codex no projeto e invoque `$frontend-director`. Se você mantiver instruções do projeto, aponte o trabalho frontend não trivial para essa skill. Consulte [AGENTS.md](AGENTS.md) para as regras deste repositório e [a integração com o Design OS](docs/integrations/menezes-design-os.md) para as responsabilidades de cada lado.
+
+### Instalação completa
+
 No PowerShell, na raiz deste repositório:
 
 ```powershell

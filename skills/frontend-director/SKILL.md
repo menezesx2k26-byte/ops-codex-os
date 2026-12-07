@@ -13,7 +13,7 @@ Within the frontend layer, you may refactor component structure and module bound
 You may install, upgrade, replace, or remove frontend dependencies automatically when there is a concrete reason such as lower complexity, better maintainability, reduced duplication, improved accessibility, better performance, stronger project fit, or removal of a material limitation. Do not replace a library merely because another option is fashionable or aesthetically preferred. Remove obsolete dependencies and dead integration code after a safe replacement.
 
 ## Protected boundaries
-Preserve the product’s brand, photos, and approved copy unless the user approves changes to those items. The product repository owns implementation and acceptance under its own definition of done. Follow [the Design OS integration guidance](../../docs/integrations/menezes-design-os.md) for the responsibilities of the Director, reuse router, and Design OS.
+Preserve the product’s brand, photos, and approved copy unless the user approves changes to those items. The product repository owns implementation and acceptance under its own definition of done. Follow [the Design OS integration guidance](https://github.com/menezesx2k26-byte/ops-codex-os/blob/main/docs/integrations/menezes-design-os.md) for the responsibilities of the Director, reuse router, and Design OS.
 
 Do not silently change API contracts, backend behavior, business rules, infrastructure, authentication/security boundaries, or externally observable product semantics merely to simplify frontend work. If correct progress requires one of those changes and it has not been separately authorized, enter `BLOCKED` and report the precise blocker, concrete options, and the recommended option.
 
