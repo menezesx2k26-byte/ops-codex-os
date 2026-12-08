@@ -10,6 +10,11 @@ These are persistent cross-project operating rules for Codex.
 - The normal preflight must function when the user's Windows desktop is offline. Do not create another index, authority, agent, hosted resource or paid dependency merely to implement this routing; preserve the R$ 0 incremental-cost constraint and existing access boundaries. No secrets or private document contents in public agent rules.
 - **Runtime honesty:** an AGENTS.md policy or skill can guide compatible agent harnesses but does not itself install a ChatGPT-native automatic hook, guarantee that tools will be invoked in every new conversation, or prove a deployed RAG. Verify actual tool discovery, authenticated positive retrieval, namespace denial and Windows-off behavior before claiming automatic end-to-end integration.
 
+## PICHAU_ONLY — explicit machine isolation
+- When the user explicitly selects Pichau, treat it as a hard target, not a preference. Expected host identity: `DESKTOP-L6CITUI`, Windows user `Pichau`. Check the live machine identity and authorized workspace in the same invocation before any task-specific action; fail closed on mismatch, unavailable identity, or permission denial. Do not silently fall back to Odete, EC2, Railway, or another host.
+- Reuse the existing fleet router's `pinnedNodeId` only after the live registered node-to-host mapping and heartbeat have been verified. A configured desktop node is not proof of that binding. Do not mark a route active until the selected target and read-only execution receipt have been verified.
+- Keep native tool permissions, approved roots, network authorization and deployment/rollback gates intact. A dedicated route is not permission to bypass any security refusal, copy private credentials, or broaden access. If no machine-specific connector is exposed, report `PICHAU_ONLY_ROUTE_UNAVAILABLE` instead of rerouting.
+
 ## Core behavior
 - For new projects and non-trivial feature work, prioritize the **first executable vertical slice**: deliver the smallest safe, runnable end-to-end outcome with real input, observable output, and verification evidence before optional improvements; apply `$shipping-functional-slices` automatically.
 - Start by understanding the current project state before making changes.
